@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Promoção!</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Telas */
+    #tela1, #tela2 {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Tela inicial */
+    #tela1 {
+      background: linear-gradient(135deg, #0d47a1, #1976d2);
+      color: white;
+      text-align: center;
+    }
+
+    button {
+      margin: 10px;
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #sim {
+      background-color: #4caf50;
+      color: white;
+    }
+    #nao {
+      background-color: #f44336;
+      color: white;
+      position: absolute;
+    }
+
+    /* Tela final */
+    #tela2 {
+      background: url("chefe-img.jpg") no-repeat center center;
+      background-size: cover;
+      color: white;
+      text-align: center;
+      display: none;
+    }
+
+    #overlay {
+      background: rgba(0,0,0,0.5);
+      padding: 30px;
+      border-radius: 15px;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 28px;
+      margin: 10px 0;
+    }
+
+    /* Imagem extra dentro da tela 2 */
+    #chefe-img {
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px black;
+    }
+  </style>
+</head>
+<body>
+  <!-- Tela 1 -->
+  <div id="tela1">
+    <img src="funcionario.png" alt="Funcionário" width="200">
+    <h1>Olá, chefe. O senhor poderia, por gentileza, me dar um aumento?</h1>
+    <button id="sim">CLARO, MINHA MELHOR FUNCIONÁRIA</button>
+    <button id="nao">NÃO</button>
+  </div>
+
+  <!-- Tela 2 -->
+  <div id="tela2">
+    <div id="overlay">
+      <h1>OBRIGADA CHEFE 🎉</h1>
+      <h2>Atributos Adquiridos:</h2>
+      <h2>Minha Pontualidade: 100% melhorada</h2>
+      <h2>Vontade de me demitir: -32%</h2>
+      <img id="chefe-img" src="chefe-img.jpg" alt="Chefe" width="250">
+    </div>
+  </div>
+
+  <script>
+    const sim = document.getElementById("sim");
+    const nao = document.getElementById("nao");
+    const tela1 = document.getElementById("tela1");
+    const tela2 = document.getElementById("tela2");
+
+    // Botão SIM
+    sim.addEventListener("click", () => {
+      tela1.style.display = "none";
+      tela2.style.display = "flex";
+    });
+
+    // Botão NÃO que foge
+    nao.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - nao.offsetWidth);
+      const y = Math.random() * (window.innerHeight - nao.offsetHeight);
+      nao.style.left = x + "px";
+      nao.style.top = y + "px";
+    });
+  </script>
+</body>
+</html>
